@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | AWS Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">☁️ AWS Learning</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#topics">Topics</a>
+            <a href="#path">Learning Path</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to AWS Server Learning</h1>
+        <p>Learn how to launch, deploy, and manage applications on Amazon Web Services &mdash; one step at a time.</p>
+        <a class="btn" href="#path">Get Started</a>
+    </section>
+
+    <main class="container">
+        <section id="topics">
+            <h2>Core Topics</h2>
+            <div class="grid">
+                {% for topic in topics %}
+                <div class="card">
+                    <div class="icon">{{ topic.icon }}</div>
+                    <h3>{{ topic.name }}</h3>
+                    <p>{{ topic.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="path">
+            <h2>Learning Path</h2>
+            <ol class="steps">
+                {% for step in steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; {{ year }} AWS Learning &middot; Built with Flask &amp; Gunicorn</p>
+    </footer>
+</body>
+</html>
